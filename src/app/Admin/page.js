@@ -1,6 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import style from './Admin.module.css';
 import User from './user.png';
 // import (useRouter)
@@ -9,33 +9,28 @@ export default function Admin(){
     const router = useRouter();
     const [sidebarOpen, setSidebarOpen] = useState(true);
 
+    // --- Fetch data from API endpoints (MySQL-backed) ---
+    const [loginHistory, setLoginHistory] = useState([]);
+    const [admissionHistory, setAdmissionHistory] = useState([]);
+    const [expenditureHistory, setExpenditureHistory] = useState([]);
+    const [roomsAvailable, setRoomsAvailable] = useState(null);
+    const [loading, setLoading] = useState(true);
 
-
-
-
-    // Example login history data
-    const loginHistory = [
-        { id: 1, user: 'admin', time: '2024-06-10 09:12', ip: '192.168.1.10', status: 'Success' },
-        { id: 2, user: 'admin', time: '2024-06-09 18:45', ip: '192.168.1.10', status: 'Success' },
-        { id: 3, user: 'admin', time: '2024-06-08 21:03', ip: '192.168.1.10', status: 'Failed' },
-    ];
-
-    // Example admission history data
-    const admissionHistory = [
-        { id: 1, patient: 'John Doe', date: '2024-06-10', department: 'Cardiology', status: 'Admitted' },
-        { id: 2, patient: 'Jane Smith', date: '2024-06-09', department: 'Neurology', status: 'Discharged' },
-        { id: 3, patient: 'Alice Brown', date: '2024-06-08', department: 'Orthopedics', status: 'Admitted' },
-    ];
-
-    // Example expenditure history data
-    const expenditureHistory = [
-        { id: 1, date: '2024-06-10', category: 'Medical Supplies', amount: 1200 },
-        { id: 2, date: '2024-06-09', category: 'Maintenance', amount: 800 },
-        { id: 3, date: '2024-06-08', category: 'Salaries', amount: 5000 },
-    ];
-
-    // Example rooms available
-    const roomsAvailable = 18;
+    useEffect(() => {
+        setLoading(true);
+        Promise.all([
+            fetch('/api/admin/login-history').then(res => res.json()),
+            fetch('/api/admin/admission-history').then(res => res.json()),
+            fetch('/api/admin/expenditure-history').then(res => res.json()),
+            fetch('/api/admin/rooms-available').then(res => res.json())
+        ]).then(([login, admission, expenditure, rooms]) => {
+            setLoginHistory(login);
+            setAdmissionHistory(admission);
+            setExpenditureHistory(expenditure);
+            setRoomsAvailable(rooms.available);
+            setLoading(false);
+        }).catch(() => setLoading(false));
+    }, []);
 
     const handleLogout = () => {
         router.push('/');
@@ -230,11 +225,14 @@ export default function Admin(){
                         fontSize: '1.2rem',
                         boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
                     }}>
-                        Rooms Available: {roomsAvailable}
+                        Rooms Available: {roomsAvailable === null ? 'Loading...' : roomsAvailable}
                     </div>
                     {/* Main content for selected menu will go here */}
                     <section style={{ marginTop: '32px', background: '#fff', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', padding: '24px' }}>
                         <h2 style={{ marginBottom: '18px', color: '#314991' }}>Login History</h2>
+                        {loading ? (
+                            <div>Loading...</div>
+                        ) : (
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem' }}>
                             <thead>
                                 <tr style={{ background: '#f0f4ff' }}>
@@ -255,9 +253,13 @@ export default function Admin(){
                                 ))}
                             </tbody>
                         </table>
+                        )}
                     </section>
                     <section style={{ marginTop: '32px', background: '#fff', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', padding: '24px' }}>
                         <h2 style={{ marginBottom: '18px', color: '#314991' }}>Admission History</h2>
+                        {loading ? (
+                            <div>Loading...</div>
+                        ) : (
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem' }}>
                             <thead>
                                 <tr style={{ background: '#f0f4ff' }}>
@@ -278,9 +280,13 @@ export default function Admin(){
                                 ))}
                             </tbody>
                         </table>
+                        )}
                     </section>
                     <section style={{ marginTop: '32px', background: '#fff', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', padding: '24px' }}>
                         <h2 style={{ marginBottom: '18px', color: '#314991' }}>Expenditure History</h2>
+                        {loading ? (
+                            <div>Loading...</div>
+                        ) : (
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem' }}>
                             <thead>
                                 <tr style={{ background: '#f0f4ff' }}>
@@ -299,6 +305,7 @@ export default function Admin(){
                                 ))}
                             </tbody>
                         </table>
+                        )}
                     </section>
                 </main>
             </div>
