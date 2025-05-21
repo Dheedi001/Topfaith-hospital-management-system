@@ -6,9 +6,9 @@ import { useRouter } from "next/navigation";
 
 export default function Home(){
 
-  const [username, setUsername] = useState();
-  const [password, setPassword] = useState();
-  // const [error, serError] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const router = useRouter();
 
   const handleLogin = (e) =>{
@@ -18,58 +18,113 @@ export default function Home(){
       router.push('./Admin')
     }else if(username === "doctor" && password === "doctor"){
       router.push('./Doctor')
-
     }else{
-      const errorSpan = document.getElementById('span');
-        if (errorSpan){
-          errorSpan.innerHTML = "Invalid Credentials";
-        }
-      }
+      setError("Invalid Credentials");
     }
+  }
 
   return(
-    <center>
-      <div className={style.Home}>
-        <div className={style.Header}>
-          <img src={Logo.src}></img>
+    <div style={{
+      minHeight: "100vh",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      alignItems: "center",
+      fontFamily: "Segoe UI, Arial, sans-serif"
+    }}>
+      <div style={{
+        background: "#fff",
+        borderRadius: "18px",
+        boxShadow: "0 6px 32px rgba(0,0,0,0.10)",
+        padding: "48px 36px 36px 36px",
+        minWidth: "340px",
+        maxWidth: "90vw",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center"
+      }}>
+        <div style={{marginBottom: "18px"}}>
+          <img src={Logo.src} alt="Hospital Logo" style={{height: "60px"}} />
         </div>
-        <br></br>
-        <br></br>
-        <br></br>
-        <br></br>
-        <br></br>
-        <br></br>
-        <br></br>
-        <br></br>
-        <div className={style.LoginBox}>
-          <div className={style.Title}>
-            <br></br>
-            HOSPITAL MANAGEMENT SYSTEM
+        <div style={{
+          fontWeight: 700,
+          fontSize: "1.5rem",
+          letterSpacing: "1px",
+          color: "#1a237e",
+          marginBottom: "12px",
+          textAlign: "center"
+        }}>
+          HOSPITAL MANAGEMENT SYSTEM
+        </div>
+        <form style={{width: "100%"}} onSubmit={handleLogin} autoComplete="off">
+          <div style={{marginBottom: "18px"}}>
+            <input
+              type="text"
+              placeholder="Username"
+              id="Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              style={{
+                width: "100%",
+                padding: "12px",
+                borderRadius: "6px",
+                border: "1px solid #bdbdbd",
+                fontSize: "1rem",
+                outline: "none",
+                transition: "border 0.2s",
+                marginBottom: "6px"
+              }}
+              autoFocus
+            />
           </div>
-          <br></br>
-          <div className={style.Input}>
-            <input type="text" placeholder="Username" id="Username" onChange={(e) =>setUsername(e.target.value)}/>
-          </div>
-          <br></br>
-          <div className={style.Input}>
+          <div style={{marginBottom: "8px"}}>
             <input
               type="password"
               placeholder="Password"
               id="Password"
+              value={password}
               onChange={(e) => setPassword(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleLogin(e);
               }}
-            ></input>
+              style={{
+                width: "100%",
+                padding: "12px",
+                borderRadius: "6px",
+                border: "1px solid #bdbdbd",
+                fontSize: "1rem",
+                outline: "none",
+                transition: "border 0.2s"
+              }}
+            />
           </div>
-            <span id="span" style={{color:'red'}}></span>
-          <br></br>
-          <br></br>
-          <div className={style.Button}>
-            <button onClick={handleLogin}>Login</button>
+          {error && (
+            <div style={{color: "#d32f2f", fontSize: "0.97rem", marginBottom: "12px", textAlign: "center"}}>
+              {error}
+            </div>
+          )}
+          <div style={{marginTop: "10px"}}>
+            <button
+              type="submit"
+              style={{
+                width: "100%",
+                padding: "12px",
+                background: "linear-gradient(90deg, #1976d2 0%, #1565c0 100%)",
+                color: "#fff",
+                border: "none",
+                borderRadius: "6px",
+                fontWeight: 600,
+                fontSize: "1rem",
+                cursor: "pointer",
+                boxShadow: "0 2px 8px rgba(25, 118, 210, 0.08)",
+                transition: "background 0.2s"
+              }}
+            >
+              Login
+            </button>
           </div>
-        </div>
+        </form>
       </div>
-    </center>
+    </div>
   )
 }
