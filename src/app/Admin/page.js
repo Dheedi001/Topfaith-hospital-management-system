@@ -9,6 +9,10 @@ export default function Admin(){
     const router = useRouter();
     const [sidebarOpen, setSidebarOpen] = useState(true);
 
+
+
+
+
     // Example login history data
     const loginHistory = [
         { id: 1, user: 'admin', time: '2024-06-10 09:12', ip: '192.168.1.10', status: 'Success' },
@@ -205,6 +209,16 @@ export default function Admin(){
                 </div>
                 <main className={style.MainContent} style={{ flex: 1, background: '#f5f6fa' }}>
                     {/* Amount of rooms available */}
+                    <br></br>
+                    <div className={style.AdminGreeting}>
+                        <center>
+                            <h1 style={{
+                                fontWeight: 'bold',
+                            }}>
+                                WELCOME, ADMIN
+                            </h1>
+                        </center>
+                    </div>
                     <div style={{
                         marginTop: '32px',
                         marginBottom: '24px',
