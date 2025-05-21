@@ -1,0 +1,205 @@
+:root{
+    --purple: #6F448D;
+    --purple-light: #d292ff;
+    --blue: #314991;
+    --blue-light: #6a8ae9;
+    --font-color: #fff;
+    --shadow: 0 2px 8px rgba(0,0,0,0.07);
+    --transition: 0.2s cubic-bezier(.4,0,.2,1);
+}
+
+body{
+    background: #f7f8fa;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+.Header{
+    font-size: 2rem;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--blue);
+    color: var(--font-color);
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    padding: 0 40px;
+    letter-spacing: 1px;
+}
+
+.Bar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+    list-style: none;
+    gap: 24px;
+    background: var(--blue-light);
+    box-shadow: var(--shadow);
+    padding: 0 20px;
+    min-height: 48px;
+    transition: background var(--transition);
+}
+
+.Bar li{
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: background var(--transition), color var(--transition);
+    cursor: pointer;
+    position: relative;
+}
+
+.Bar li:hover, .Bar li.active{
+    background: var(--blue);
+    color: var(--purple-light);
+}
+
+.Profile img{
+    height: 48px;
+    width: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s;
+    border: 2px solid var(--purple-light);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.Profile img:hover{
+    transform: scale(1.08);
+}
+
+.LogOut button{
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+}
+
+.LogOut{
+    display: flex;
+    align-items: center;
+    /* background: rgba(255, 0, 0, 0.13); */
+    color: #b30000;
+    font-size: 1.1rem;
+    padding: 7px 18px;
+    border-radius: 8px;
+    /* cursor: pointer; */
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background var(--transition), border var(--transition), color var(--transition);
+    margin-left: 16px;
+}
+
+.LogOut:hover{
+    /* background: rgba(255, 0, 0, 0.22); */
+    color: #fff;
+    /* border: 1px solid #b30000; */
+}
+
+/* Slide Menu Styles */
+.SlideMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    background: var(--blue);
+    color: var(--font-color);
+    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+    transform: translateX(-100%);
+    transition: transform var(--transition);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding-top: 80px;
+}
+
+.SlideMenu.open {
+    transform: translateX(0);
+}
+
+.SlideMenu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.SlideMenu li {
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.SlideMenu li:hover, .SlideMenu li.active {
+    background: var(--purple);
+    color: var(--purple-light);
+}
+
+.SlideMenu .close-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: var(--font-color);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color var(--transition);
+}
+
+.SlideMenu .close-btn:hover {
+    color: var(--purple-light);
+}
+
+/* Overlay for SlideMenu */
+.SlideMenuOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(49, 73, 145, 0.18);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition);
+}
+
+.SlideMenu.open + .SlideMenuOverlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Responsive: Hide Bar, show menu icon on small screens */
+@media (max-width: 900px) {
+    .Bar {
+        display: none;
+    }
+    .MenuIcon {
+        display: block;
+        font-size: 2rem;
+        color: var(--font-color);
+        cursor: pointer;
+        margin-right: 16px;
+    }
+}
+
+@media (min-width: 901px) {
+    .MenuIcon {
+        display: none;
+    }
+    .SlideMenu, .SlideMenuOverlay {
+        display: none;
+    }
+}
