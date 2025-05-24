@@ -98,7 +98,7 @@ export default function Home(){
               }}
             />
           </div>
-          {error && (
+          {error &&  (
             <div style={{color: "#d32f2f", fontSize: "0.97rem", marginBottom: "12px", textAlign: "center"}}>
               {error}
             </div>
