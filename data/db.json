@@ -1,0 +1,109 @@
+{
+  "loginHistory": [
+    {
+      "id": 1,
+      "user": "admin",
+      "time": "2024-06-01 10:00",
+      "ip": "192.168.1.1",
+      "status": "Success"
+    },
+    {
+      "id": 2,
+      "user": "doctor1",
+      "time": "2024-06-01 11:15",
+      "ip": "192.168.1.2",
+      "status": "Success"
+    },
+    {
+      "id": 3,
+      "user": "nurse1",
+      "time": "2024-06-02 08:45",
+      "ip": "192.168.1.3",
+      "status": "Failed"
+    },
+    {
+      "id": 4,
+      "user": "admin",
+      "time": "2024-06-02 09:10",
+      "ip": "192.168.1.1",
+      "status": "Success"
+    },
+    {
+      "id": 5,
+      "user": "doctor2",
+      "time": "2024-06-03 12:30",
+      "ip": "192.168.1.4",
+      "status": "Success"
+    }
+  ],
+  "admissionHistory": [
+    {
+      "id": 1,
+      "patient": "John Doe",
+      "date": "2024-06-01",
+      "department": "Cardiology",
+      "status": "Admitted"
+    },
+    {
+      "id": 2,
+      "patient": "Jane Smith",
+      "date": "2024-06-01",
+      "department": "Neurology",
+      "status": "Discharged"
+    },
+    {
+      "id": 3,
+      "patient": "Alice Brown",
+      "date": "2024-06-02",
+      "department": "Orthopedics",
+      "status": "Admitted"
+    },
+    {
+      "id": 4,
+      "patient": "Bob White",
+      "date": "2024-06-02",
+      "department": "Pediatrics",
+      "status": "Admitted"
+    },
+    {
+      "id": 5,
+      "patient": "Charlie Green",
+      "date": "2024-06-03",
+      "department": "Cardiology",
+      "status": "Discharged"
+    }
+  ],
+  "expenditureHistory": [
+    {
+      "id": 1,
+      "date": "2024-06-01",
+      "category": "Equipment",
+      "amount": 5000
+    },
+    {
+      "id": 2,
+      "date": "2024-06-01",
+      "category": "Salaries",
+      "amount": 12000
+    },
+    {
+      "id": 3,
+      "date": "2024-06-02",
+      "category": "Supplies",
+      "amount": 2000
+    },
+    {
+      "id": 4,
+      "date": "2024-06-03",
+      "category": "Maintenance",
+      "amount": 1500
+    },
+    {
+      "id": 5,
+      "date": "2024-06-03",
+      "category": "Utilities",
+      "amount": 800
+    }
+  ],
+  "roomsAvailable": 12
+}

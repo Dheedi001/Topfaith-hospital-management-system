@@ -11,15 +11,46 @@ export default function Home(){
   const [error, setError] = useState("");
   const router = useRouter();
 
-  const handleLogin = (e) =>{
+  // Fetch login data from API and validate
+  const handleLogin = async (e) =>{
     e.preventDefault();
 
-    if (username === "admin" && password === "admin"){
-      router.push('./Admin')
-    }else if(username === "doctor" && password === "doctor"){
-      router.push('./Doctor')
-    }else{
-      setError("Invalid Credentials");
+    try {
+      const res = await fetch('/api/logins');
+      if (!res.ok) {
+        setError("Login service unavailable");
+        return;
+      }
+      const logins = await res.json();
+      const user = logins.find(
+        (u) => u.username === username && u.password === password
+      );
+      if (user) {
+        // Log login event
+        try {
+          await fetch('/api/login-logs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: user.username,
+              datetime: new Date().toISOString()
+            })
+          });
+        } catch (logErr) {
+          // Optionally handle logging error (do not block login)
+        }
+        if (user.role === "admin") {
+          router.push('./Admin');
+        } else if (user.role === "doctor") {
+          router.push('./Doctor');
+        } else {
+          setError("Unknown role");
+        }
+      } else {
+        setError("Invalid Credentials");
+      }
+    } catch (err) {
+      setError("Login service unavailable");
     }
   }
 

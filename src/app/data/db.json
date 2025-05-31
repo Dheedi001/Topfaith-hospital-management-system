@@ -1,0 +1,15 @@
+{
+  "loginHistory": [
+    { "id": 1, "user": "admin", "time": "2024-06-01 10:00", "ip": "127.0.0.1", "status": "Success" },
+    { "id": 2, "user": "doctor1", "time": "2024-06-02 09:30", "ip": "127.0.0.2", "status": "Success" }
+  ],
+  "admissionHistory": [
+    { "id": 1, "patient": "John Doe", "date": "2024-06-01", "department": "Cardiology", "status": "Admitted" },
+    { "id": 2, "patient": "Jane Smith", "date": "2024-06-02", "department": "Neurology", "status": "Admitted" }
+  ],
+  "expenditureHistory": [
+    { "id": 1, "date": "2024-06-01", "category": "Supplies", "amount": 500 },
+    { "id": 2, "date": "2024-06-02", "category": "Maintenance", "amount": 300 }
+  ],
+  "roomsAvailable": 12
+}

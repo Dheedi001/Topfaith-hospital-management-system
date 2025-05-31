@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  role      String
+  logins    LoginHistory[]
+}
+
+model LoginHistory {
+  id        Int      @id @default(autoincrement())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  time      DateTime
+  ip        String
+  status    String
+}
+
+model Patient {
+  id        Int      @id @default(autoincrement())
+  name      String
+  admissions AdmissionHistory[]
+}
+
+model AdmissionHistory {
+  id          Int      @id @default(autoincrement())
+  patient     Patient  @relation(fields: [patientId], references: [id])
+  patientId   Int
+  date        DateTime
+  department  String
+  status      String
+}
+
+model ExpenditureHistory {
+  id        Int      @id @default(autoincrement())
+  date      DateTime
+  category  String
+  amount    Float
+}
+
+model Room {
+  id        Int      @id @default(autoincrement())
+  available Boolean
+}
