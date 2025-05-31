@@ -33,6 +33,7 @@ export default function Doctor() {
     const [sendMsgText, setSendMsgText] = useState("");
     const [sendMsgMsg, setSendMsgMsg] = useState("");
 
+    // Accent color for theme
     const accentColor = "#1976d2";
     const sections = [
         "Dashboard", "Calendar", "Appointments", "Patients",
