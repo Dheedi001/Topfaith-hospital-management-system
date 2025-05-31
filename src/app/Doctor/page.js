@@ -956,7 +956,7 @@ export default function Doctor() {
                 );
             case "Logout":
                 setTimeout(() => {
-                    router.push('/');
+                    router.push('/Page.js');
                 }, 100);
                 return (
                     <div style={{width: '100%'}}>
@@ -1023,7 +1023,13 @@ export default function Doctor() {
                                     color: selectedSection === item ? accentColor : '#fff',
                                     transition: 'background 0.2s, color 0.2s, border-left 0.2s'
                                 }}
-                                onClick={() => setSelectedSection(item)}
+                                onClick={() => {
+                                    if (item === "Logout") {
+                                        router.push('/');
+                                    } else {
+                                        setSelectedSection(item);
+                                    }
+                                }}
                                 onMouseOver={e => {
                                     e.currentTarget.style.background = 'rgba(25,118,210,0.13)';
                                     e.currentTarget.style.color = accentColor;
