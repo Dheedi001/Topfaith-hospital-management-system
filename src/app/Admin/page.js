@@ -6,14 +6,18 @@ import User from './user.png';
 
 let Pie, Bar, ChartJS, ArcElement, BarElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend;
 let chartJsAvailable = true;
-try {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    ({ Pie, Bar } = require('react-chartjs-2'));
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    ({ Chart: ChartJS, ArcElement, BarElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend } = require('chart.js'));
-    ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend);
-} catch (e) {
-    chartJsAvailable = false;
+
+// Only load chart libraries on client side
+if (typeof window !== 'undefined') {
+    try {
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        ({ Pie, Bar } = require('react-chartjs-2'));
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        ({ Chart: ChartJS, ArcElement, BarElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend } = require('chart.js'));
+        if (ChartJS) ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend);
+    } catch (e) {
+        chartJsAvailable = false;
+    }
 }
 
 // Both the Pie and Bar (histogram) charts use the same data, which comes from these state variables:

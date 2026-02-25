@@ -26,6 +26,7 @@ export default function Home(){
         (u) => u.username === username && u.password === password
       );
       if (user) {
+        console.log('User found:', user);
         // Log login event
         try {
           await fetch('/api/login-logs', {
@@ -40,9 +41,11 @@ export default function Home(){
           // Optionally handle logging error (do not block login)
         }
         if (user.role === "admin") {
-          router.push('./Admin');
+          console.log('Redirecting to /Admin');
+          router.push('/Admin');
         } else if (user.role === "doctor") {
-          router.push('./Doctor');
+          console.log('Redirecting to /Doctor');
+          router.push('/Doctor');
         } else {
           setError("Unknown role");
         }
