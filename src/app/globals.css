@@ -41,3 +41,17 @@ body {
   color: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ensure form inputs are readable on light backgrounds when dark-mode text is inherited */
+input,
+textarea,
+select,
+button {
+  color: #000;
+  background: var(--input-bg);
+}
+
+/* fallback for inline components that set white backgrounds */
+input::placeholder {
+  color: #888;
+}
